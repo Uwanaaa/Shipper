@@ -1,8 +1,8 @@
 import { Response } from 'express';
-import { CreateUserDto } from "../src/auth/auth.validator";
+import { User } from 'src/auth/domain/entities/user.entity';
 
 export const response = {
-  ok: <T>(res: Response, message: Record<string,string | CreateUserDto>, data?: T) =>
+  ok: <T>(res: Response, message: Record<string,string | User>, data?: T) =>
     res.status(200).json({ success: true, message, data }),
 
   created: <T>(res: Response, message: string, data?: T) =>
