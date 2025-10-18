@@ -4,11 +4,12 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 
 //Controller imports
-import { AuthController } from './auth/auth.controller';
+// import { AuthController } from './auth/auth.controller';
+import { MetricsController } from '../metrics';
 
 @Module({
   imports: [AuthModule],
-  controllers: [AppController,AuthController],
+  controllers: [AppController,MetricsController],
   providers: [AppService],
 })
 export class AppModule {}

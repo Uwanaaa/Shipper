@@ -1,25 +1,32 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { Controller,Get,Post,Body,Res } from "@nestjs/common";
-import { AuthService } from "./auth.service";
+import { AuthService } from "../auth/domain/services/auth.service";
+import { LoginDTO, RegisterDTO } from "./application/dtos/user.dto";
+// import { LoginCase } from "./application/uses-cases/login.case";
+import { RegisterCase } from "./application/uses-cases/register.case";
+import { EmailVO } from "src/auth/domain/value-objects/mail.vo";
+import { PasswordVO } from "src/auth/domain/value-objects/password.vo";
 
 
 
+// @Injectable()
+// @Controller('auth')
+// export class AuthController {
 
-@Injectable()
-@Controller('auth')
-export class AuthController {
+//     constructor(
+//         @Inject('LoginCase') private readonly loginCase: LoginCase,
+//         @Inject('RegisterCase') private readonly registerCase: RegisterCase
+//     ){}
 
-    constructor(private readonly authService:AuthService){}
+//     @Get('/login')
+//     login(@Body() dto:LoginDTO, @Res() res:any){
+//         var response = this.loginCase.execute(dto, res);
+//         return response;
+//     }
 
-    @Get('login/')
-    login(@Body() body:any, @Res() res:any){
-        var response = this.authService.login(body.name,body.password, res);
-        return response;
-    }
-
-    @Post('register/')
-    register(@Body() body:any, @Res() res:any){
-        var response = this.authService.register(body.email,body.name,body.password, res);
-        return response;
-    }
-}
+    // @Post('/register')
+    // register(@Body() dto:RegisterDTO, @Res() res:any){
+    //     var response = this.registerCase.execute(dto.email,dto.name,dto.password, res);
+    //     return response;
+    // }
+// }
