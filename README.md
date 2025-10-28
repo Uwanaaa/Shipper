@@ -38,31 +38,6 @@
 
 ---
 
-## 📁 Project Structure
-
-src/
-├── domain/                    # Core business logic
-│   ├── entities/              # Domain entities (e.g., User, Shipment)
-│   ├── value-objects/         # Validated, immutable value objects (e.g., EmailVO, PasswordVO)
-│   ├── ports/                 # Interfaces for external services (e.g., Hasher, TokenService)
-│
-├── application/               # Use cases and application services
-│   ├── use-cases/             # Business workflows (e.g., RegisterUser, LoginUser)
-│
-├── infrastructure/            # Implementations of ports
-│   ├── services/              # External service adapters (e.g., BcryptHasher, JwtTokenService)
-│   ├── repositories/          # Database access logic (e.g., MongoUserRepository)
-│
-├── presentation/              # API layer
-│   ├── controllers/           # Route handlers (e.g., AuthController, UserController)
-│   ├── validators/            # DTOs and input validation
-│
-├── shared/                    # Common utilities and constants
-│   ├── utils/                 # Helper functions
-│   ├── constants/             # Global constants and enums
-
----
-
 ## 🔐 Authentication Flow
 
 1. Controller receives raw input via DTO

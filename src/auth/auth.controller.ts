@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { Controller,Get,Post,Body,Res } from "@nestjs/common";
-import { AuthService } from "../auth/domain/services/auth.service";
+import { AuthService } from "./domain/services/auth.service";
 import { LoginDTO, RegisterDTO } from "./application/dtos/user.dto";
 // import { LoginCase } from "./application/uses-cases/login.case";
 import { RegisterCase } from "./application/uses-cases/register.case";
